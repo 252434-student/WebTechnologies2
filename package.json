@@ -4,10 +4,19 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/252434-student/WebTechnologies2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/252434-student/WebTechnologies2/issues"
+  },
+  "homepage": "https://github.com/252434-student/WebTechnologies2#readme"
 }
