@@ -1,5 +1,4 @@
-import {readFile, writeFile} from "node:fs/promises";
-const tasks = await JSON.parse(readFile("tasks.json", "utf8"));
+let tasks = require('../data/tasks.json');
 const { writeToFile } = require('../utils.js')
 
 function findAll(){
@@ -8,7 +7,7 @@ function findAll(){
     });
 }
 
-function findById(){
+function findById(id){
     return new Promise((resolve, reject) => {
         const task = tasks.find((t) => t.id === id)
         resolve(task)
@@ -19,11 +18,32 @@ function create(task){
     return new Promise((resolve, reject) => {
         const newTask = {...task}
         tasks.push(newTask)
-        writeToFile('./data/tasks.json')
+        writeToFile('./data/tasks.json', tasks)
+        resolve(newTask)
+    })
+}
+
+function update(id, task){
+    return new Promise((resolve, reject) => {
+        const index = tasks.findIndex((t) => t.id === id)
+        tasks[index] = {id, ...task}
+        writeToFile('./data/tasks.json', tasks)
+        resolve(tasks[index])
+    })
+}
+
+function remove(id){
+    return new Promise((resolve, reject) => {
+        tasks = tasks.filter((t) => t.id !== id)
+        writeToFile('./data/tasks.json', tasks)
+        resolve()
     })
 }
 
 module.exports = {
     findAll,
-    findById
+    findById,
+    create,
+    update,
+    remove
 }

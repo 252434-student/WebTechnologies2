@@ -1,4 +1,5 @@
 const Task = require('../models/tasksModel');
+const { getPostData } = require('../utils')
 
 async function getTasks(req, res) {
     try{
@@ -30,12 +31,18 @@ async function getTask(req, res, id){
 
 async function createTask(req, res){
     try{
+        const body = await getPostData(req)
+
+        const { id, title, status, deadline } = JSON.parse(body)
+
         const task = {
-            title: 'test task'
+            id,
+            title,
+            status,
+            deadline
         }
 
-        const newTask = Task.create(task)
-
+        const newTask = await Task.create(task)
         res.writeHead(201, {'Content-type': 'application/json'})
         return res.end(JSON.stringify(newTask))
     } catch (error){
@@ -43,7 +50,55 @@ async function createTask(req, res){
     }
 }
 
+async function updateTask(req, res, id){
+    try{
+        const task = await Task.findById(id)
+        
+        if(!task){
+            res.writeHead(404, {'Content-type': 'application/json'})
+            res.end(JSON.stringify({message: 'Task not found'}))
+        } else {
+            const body = await getPostData(req)
+
+            const { id, title, status, deadline } = JSON.parse(body)
+
+            const taskData = {
+                id: id || task.id,
+                title: title || task.title,
+                status: status || task.status,
+                deadline: deadline || task.deadline
+            }
+
+            const updTask = await Task.update(id, taskData)
+            res.writeHead(200, {'Content-type': 'application/json'})
+            return res.end(JSON.stringify(updTask))
+        }
+    } catch (error){
+        console.log(error)
+    }
+}
+
+async function deleteTask(req, res, id){
+    try{
+        const task = await Task.findById(id)
+
+        if(!task){
+            res.writeHead(404, {'Content-type': 'application/json'})
+            res.end(JSON.stringify({message: 'Task not found'}))
+        } else {
+            await Task.remove(id)
+            res.writeHead(200, {'Content-type': 'application/json'})
+            res.end(JSON.stringify({message: `Task ${id} removed`}))
+        }
+    } catch (error){
+        console.log(error)
+    }
+}
+
 module.exports = {
     getTasks,
-    getTask
+    getTask,
+    createTask,
+    updateTask,
+    deleteTask
 }

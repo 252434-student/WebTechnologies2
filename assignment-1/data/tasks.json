@@ -1,8 +1,8 @@
 [
     {
-        "id" : 1,
+        "id" : "1",
         "title": "finish assignment 1",
         "status": "todo",
-        "dueDate": "2026-12-20"
+        "deadline": "2026-12-20"
     }
 ]

@@ -1,7 +1,7 @@
 const http = require('http')
 
 
-const { getTasks, getTask } = require('./controllers/tasksController')
+const { getTasks, getTask, createTask, updateTask, deleteTask } = require('./controllers/tasksController')
 
 
 module.exports = http.createServer((req, res) => {
@@ -12,8 +12,15 @@ module.exports = http.createServer((req, res) => {
     getTask(req, res, id)
   } else if(req.url === '/api/tasks' && req.method === 'POST'){
     createTask(req, res)
+  } else if(req.url.match(/\/api\/tasks\/([0-9]+)/) && req.method === 'PUT'){
+    const id = req.url.split('/')[3]
+    updateTask(req, res, id)
+  } else if(req.url.match(/\/api\/tasks\/([0-9]+)/) && req.method === 'DELETE'){
+    const id = req.url.split('/')[3]
+    deleteTask(req, res, id)
   }
-   else{
+
+  else{
     res.writeHead(404, {'Content-type': 'application/json'})
     res.end(JSON.stringify({message: 'Route Not found'}))
   }
