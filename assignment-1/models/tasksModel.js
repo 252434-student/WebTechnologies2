@@ -1,5 +1,6 @@
 let tasks = require('../data/tasks.json');
 const { writeToFile } = require('../utils.js')
+const  crypto  = require('crypto')
 
 function findAll(){
     return new Promise((resolve, reject) => {
@@ -16,7 +17,8 @@ function findById(id){
 
 function create(task){
     return new Promise((resolve, reject) => {
-        const newTask = {...task}
+        let id = crypto.randomUUID()
+        const newTask = {id, ...task}
         tasks.push(newTask)
         writeToFile('./data/tasks.json', tasks)
         resolve(newTask)

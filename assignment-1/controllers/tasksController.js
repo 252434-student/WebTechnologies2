@@ -33,10 +33,9 @@ async function createTask(req, res){
     try{
         const body = await getPostData(req)
 
-        const { id, title, status, deadline } = JSON.parse(body)
+        const { title, status, deadline } = JSON.parse(body)
 
         const task = {
-            id,
             title,
             status,
             deadline
@@ -60,10 +59,9 @@ async function updateTask(req, res, id){
         } else {
             const body = await getPostData(req)
 
-            const { id, title, status, deadline } = JSON.parse(body)
+            const { title, status, deadline } = JSON.parse(body)
 
             const taskData = {
-                id: id || task.id,
                 title: title || task.title,
                 status: status || task.status,
                 deadline: deadline || task.deadline

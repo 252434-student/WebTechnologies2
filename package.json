@@ -18,5 +18,9 @@
   "bugs": {
     "url": "https://github.com/252434-student/WebTechnologies2/issues"
   },
-  "homepage": "https://github.com/252434-student/WebTechnologies2#readme"
+  "homepage": "https://github.com/252434-student/WebTechnologies2#readme",
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "nodemon": "^3.1.14"
+  }
 }
